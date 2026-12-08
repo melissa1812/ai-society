@@ -145,10 +145,7 @@ window.SITE = {
   ],
 
   /* ---------------- Weekly blog ----------------
-     Categories that work well: "AI news", "Last session", "Next session", "Podcast"
-     { cat: "AI news", date: "2026-11-02", title: "",
-       body: "First paragraph.\nSecond paragraph." }                       */
-  posts: [],
+     Blog posts live in their own file: assets/js/blog.js                 */
 
   /* ---------------- Podcast ----------------
      Only add a guest's photo and role if they have agreed to it.

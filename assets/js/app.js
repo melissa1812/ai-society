@@ -98,16 +98,48 @@
       next + '<div class="past"><h2 class="past-h">Past sessions</h2>' + (list ? "<div>" + list + "</div>" : empty("No sessions yet")) + "</div></div>";
   };
 
+  /* Text with paragraphs (\n) and bulleted lines ("- ") */
+  function rich(t) {
+    var out = "", list = [];
+    function flush() { if (list.length) { out += "<ul>" + list.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>"; list = []; } }
+    String(t || "").split("\n").forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      if (/^- /.test(line)) list.push(line.slice(2)); else { flush(); out += "<p>" + esc(line) + "</p>"; }
+    });
+    flush();
+    return out;
+  }
+
+  function story(st, open) {
+    var src = (st.sources || []).filter(function (x) { return x && x.label; });
+    return '<details class="nstory"' + (open ? " open" : "") + "><summary>" +
+        '<span class="story-meta"><span class="tag">' + esc(st.topic) + "</span>" + (st.date ? '<span class="story-date">' + esc(st.date) + "</span>" : "") + "</span>" +
+        '<span class="story-title">' + esc(st.title) + "</span></summary>" +
+      '<div class="story-body"><div class="prose">' + rich(st.body) + "</div>" +
+        (st.stats && st.stats.length ? '<div class="stats-row">' + st.stats.map(function (x) { return '<div class="stat-fig"><b>' + esc(x.value) + "</b><span>" + esc(x.label) + "</span></div>"; }).join("") + "</div>" : "") +
+        (st.points && st.points.length ? '<div class="impl"><h4>' + esc(st.pointsLabel || "Implications") + "</h4><ul>" + st.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>" : "") +
+        (st.question ? '<p class="story-q"><span>Question to consider</span>' + esc(st.question) + "</p>" : "") +
+        (src.length ? '<p class="story-src"><span>Sources:</span> ' + src.map(function (x) { var u = safeUrl(x.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x.label) + "</a>" : esc(x.label); }).join(", ") + "</p>" : "") +
+      "</div></details>";
+  }
+
   var blogCat = "All";
   R.blog = function () {
     var posts = (S.posts || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
     var cats = ["All"].concat(posts.map(function (p) { return p.cat; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }));
     var shown = posts.filter(function (p) { return blogCat === "All" || p.cat === blogCat; });
-    var filters = posts.length > 1 ? '<div class="filters" role="group" aria-label="Filter posts">' + cats.map(function (c) { return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === blogCat) + '">' + esc(c) + "</button>"; }).join("") + "</div>" : "";
-    var list = shown.map(function (p) {
-      return '<article class="post"><div class="post-meta"><span class="tag">' + esc(p.cat) + '</span><time datetime="' + esc(p.date) + '">' + esc(longDate(p.date)) + "</time></div><div><h2>" + esc(p.title) + '</h2><div class="prose">' + paras(p.body) + "</div></div></article>";
+    var filters = cats.length > 2 ? '<div class="filters" role="group" aria-label="Filter posts">' + cats.map(function (c) { return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (c === blogCat) + '">' + esc(c) + "</button>"; }).join("") + "</div>" : "";
+    var weeks = shown.length > 1 ? '<nav class="weeks" aria-label="Jump to a week"><span>Jump to</span>' + shown.map(function (p, i) { return '<button type="button" data-jump="post-' + i + '">' + esc(String(p.dates || longDate(p.date)).replace(/\s\d{4}$/, "").replace(/(\d+) (January|February|March|April|May|June|July|August|September|October|November|December)/g, function (m, d, mo) { return d + " " + mo.slice(0, 3); })) + "</button>"; }).join("") + "</nav>" : "";
+    var list = shown.map(function (p, i) {
+      var n = (p.stories || []).length;
+      var head = '<header class="post-head"><p class="post-meta"><span class="tag">' + esc(p.cat) + '</span><time datetime="' + esc(p.date) + '">' + esc(p.dates || longDate(p.date)) + "</time>" + (n ? '<span class="muted">' + n + " stor" + (n === 1 ? "y" : "ies") + "</span>" : "") + "</p><h2>" + esc(p.title) + "</h2></header>";
+      var body = n
+        ? '<div class="stories">' + p.stories.map(function (st, k) { return story(st, i === 0 && k === 0); }).join("") + "</div>" +
+          (n > 1 ? '<div class="row-btns post-tools"><button type="button" class="btn btn-plain btn-small" data-expand="post-' + i + '">Open all stories</button></div>' : "")
+        : '<div class="prose">' + rich(p.body) + "</div>";
+      return '<article class="post" id="post-' + i + '" tabindex="-1">' + head + body + "</article>";
     }).join("");
-    return '<div class="wrap">' + vh("blog", "Blog", "Every week: AI news from around the world, what our last session covered, what is coming next, and highlights from the podcast.") + filters + (list ? '<div class="posts">' + list + "</div>" : empty("No posts yet")) + "</div>";
+    return '<div class="wrap">' + vh("blog", "Blog", "Every week: AI news from around the world, with what it means and questions to think about. Open a story to read it.") + filters + weeks + (list ? '<div class="posts">' + list + "</div>" : empty("No posts yet")) + "</div>";
   };
 
   function avatar(p) {
@@ -209,6 +241,13 @@
 
   /* ---------- per-view behaviour ---------- */
   function bind(id, el) {
+    if (id === "blog") {
+      $$("[data-jump]", el).forEach(function (btn) { btn.addEventListener("click", function () { var t = document.getElementById(btn.dataset.jump); if (t) { t.scrollIntoView({ behavior: document.documentElement.dataset.calm ? "auto" : "smooth", block: "start" }); t.focus({ preventScroll: true }); } }); });
+      $$("[data-expand]", el).forEach(function (btn) { btn.addEventListener("click", function () {
+        var ds = $$("details.nstory", document.getElementById(btn.dataset.expand)), allOpen = ds.every(function (d) { return d.open; });
+        ds.forEach(function (d) { d.open = !allOpen; }); btn.textContent = allOpen ? "Open all stories" : "Close all stories";
+      }); });
+    }
     if (id === "blog") $$("[data-cat]", el).forEach(function (b) { b.addEventListener("click", function () { blogCat = b.dataset.cat; render("blog"); var f = $('[data-cat="' + CSS.escape(blogCat) + '"]', el); if (f) f.focus(); }); });
     if (id === "sessions") $$(".fb-toggle", el).forEach(function (btn) {
       btn.addEventListener("click", function () {

@@ -14,12 +14,19 @@ All the words on the site live in one file: **`assets/js/content.js`**.
 
 Each section in that file has an example of the format it expects. Some common jobs:
 
-**Add a blog post.** Add a block inside `posts: [ ]`. Use `\n` to start a new paragraph.
+**Add a blog post.** Blog posts live in **`assets/js/blog.js`**, one block per week. To add a week, copy the top block, paste it above, and change the dates and stories. Each story has a topic, a headline, the story text, its implications and its sources:
 ```js
-posts: [
-  { cat: "AI news", date: "2026-11-02", title: "This week in AI",
-    body: "First paragraph.\nSecond paragraph." },
-],
+{
+  cat: "AI news", date: "2026-12-13", dates: "7 – 13 December 2026",
+  title: "AI news: 7 – 13 December",
+  stories: [
+    { topic: "Law", title: "Headline", date: "8 December",
+      body: "First paragraph.\nSecond paragraph.\n- a bullet point",
+      points: ["First implication", "Second implication"],
+      question: "Optional question for readers",
+      sources: [{ label: "The Guardian (8 December)", url: "https://..." }] }
+  ]
+},
 ```
 
 **Set the next session.** Replace `next: null,` with:
@@ -87,7 +94,8 @@ The site uses Poppins for text. Titles use Bicubik and the tagline uses Larken, 
 ```
 index.html            the website
 stats.html            committee stats (passcode)
-assets/js/content.js  ALL the text you edit
+assets/js/content.js  the text you edit
+assets/js/blog.js     weekly blog posts
 assets/js/app.js      sections and navigation
 assets/js/a11y.js     light/dark mode and accessibility panel
 assets/js/data.js     sign-up, feedback and anonymous visit stats
