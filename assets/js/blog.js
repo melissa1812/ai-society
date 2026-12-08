@@ -144,7 +144,7 @@ window.SITE.posts = [
           "Corporate governance and accountability: if the company sees Huang as indispensable, it may be harder for the board to challenge his decisions.",
           "National security and export controls: US authorities are investigating whether restricted chips reached China through Megaspeed, raising questions about how well tech companies monitor their customers.",
           "Impact on Southeast Asian investment: tighter US rules could make it harder for some Singapore and Malaysia data centres to get advanced chips or serve Chinese customers, affecting projects that have already attracted major investment.",
-          "Asia’s dependence on Nvidia: the episode shows how closely Asian economies are tied to decisions by one American company and US regulators. Developing alternative chip suppliers could reduce some of these risks.",
+          "Asia’s dependence on Nvidia: the episode shows how closely Asian economies are tied to decisions by one American company and US regulators. Alternative chip suppliers could reduce some of that risk, though replacing Nvidia’s technology would be hard.",
           "Can Nvidia’s board decide independently? President Trump’s claim that he influenced Huang’s reinstatement raises questions about political interference, and Huang’s upcoming congressional testimony means the scrutiny is far from over."
         ],
         sources: [
@@ -591,7 +591,7 @@ window.SITE.posts = [
       {
         topic: "Finance",
         title: "Investors question whether Big Tech’s AI spending is sustainable",
-        body: "After quarterly results from major technology companies, investors have become increasingly worried about the huge sums being invested in AI infrastructure. Microsoft, Google, Amazon and Meta are spending billions on data centres, chips and electricity to expand their AI capabilities, and investors now want more evidence that this will pay off.\nAlphabet (Google): −$9.07 billion. Alphabet’s shares fell by more than 12% in one trading session following the results.",
+        body: "After quarterly results from major technology companies, investors have become increasingly worried about the huge sums being invested in AI infrastructure. Microsoft, Google, Amazon and Meta are spending billions on data centres, chips and electricity to expand their AI capabilities, and investors now want more evidence that this will pay off.\nAlphabet (Google) lost $9.07 billion, and its shares fell by more than 12% in one trading session after the results.",
         points: [
           "A few years ago, the bigger a company’s investments, the more positively they were seen. That no longer seems to be the case.",
           "The future of AI may depend not only on technological breakthroughs, but on whether companies can build financially sustainable business models.",
