@@ -56,7 +56,7 @@ window.SITE.posts = [
         pointsLabel: "Current evidence",
         points: [
           "AI systems have shown deceptive behaviour and attempts to get around oversight in controlled experiments, and researchers have seen models pursue unintended objectives.",
-          "The 2026 International AI Safety Report, informed by more than 100 experts, found no consensus: some experts consider human extinction from loss of control plausible, others implausible. Current AI systems lack the capabilities needed for such a scenario, and there is not enough evidence to reliably judge the likelihood or timing of future loss of control."
+          "The 2026 International AI Safety Report, informed by more than 100 experts, concluded that some experts consider human extinction from loss of control plausible, while others consider it implausible; that current AI systems lack the capabilities needed for such a scenario; and that there is insufficient evidence to reliably determine the likelihood or timing of future loss of control."
         ],
         question: "Can AI companies responsibly regulate the pace of their own development when they are competing against one another?"
       },
@@ -144,7 +144,7 @@ window.SITE.posts = [
           "Corporate governance and accountability: if the company sees Huang as indispensable, it may be harder for the board to challenge his decisions.",
           "National security and export controls: US authorities are investigating whether restricted chips reached China through Megaspeed, raising questions about how well tech companies monitor their customers.",
           "Impact on Southeast Asian investment: tighter US rules could make it harder for some Singapore and Malaysia data centres to get advanced chips or serve Chinese customers, affecting projects that have already attracted major investment.",
-          "Asia’s dependence on Nvidia: the episode shows how closely Asian economies are tied to decisions by one American company and US regulators. Alternative chip suppliers could reduce some of that risk, though replacing Nvidia’s technology would be hard.",
+          "Asia’s dependence on Nvidia: the episode shows how closely Asian economies are tied to decisions by one American company and US regulators. Developing alternative chip suppliers could reduce some of these risks.",
           "Can Nvidia’s board decide independently? President Trump’s claim that he influenced Huang’s reinstatement raises questions about political interference, and Huang’s upcoming congressional testimony means the scrutiny is far from over."
         ],
         sources: [
@@ -436,7 +436,7 @@ window.SITE.posts = [
         topic: "Technology and education",
         title: "Google announces new AI controls for school pupils in the US",
         date: "3 November",
-        body: "Google announced plans for new AI controls for US K-12 pupils (primary and secondary education, roughly ages 5 to 18). When they roll out, Gemini and Google Search’s AI features will be switched off by default for school-managed student accounts until administrators enable them. However, schools wanting to avoid AI entirely will not be able to give pupils an AI-free version of Google Search.\nGoogle is also expanding “Guided Learning”, which helps pupils work through problems step by step rather than just giving answers. It already exists in Gemini, and its global rollout in Google Classroom began on 3 November. Guided Learning in Google Search is not yet generally available; a pilot in selected US schools is planned for later in November.\nWhy is it controversial? Google says schools will have more control, but critics say the approach pressures them to accept AI in order to keep Google Search.",
+        body: "Google announced plans for new AI controls for US K-12 pupils (primary and secondary education, roughly ages 5 to 18). When they roll out, Gemini and Google Search will be switched off by default for school-managed K-12 student accounts until school administrators enable them. However, schools wanting to avoid AI entirely will not be able to give pupils an AI-free version of Google Search.\nGoogle is also expanding “Guided Learning”, which helps pupils work through problems step by step rather than just giving answers. It already exists in Gemini, and its global rollout in Google Classroom began on 3 November. Guided Learning in Google Search is not yet generally available; a pilot in selected US schools is planned for later in November.\nWhy is it controversial? Google says schools will have more control, but critics say the approach pressures them to accept AI in order to keep Google Search.",
         points: [
           "AI is becoming embedded in everyday educational infrastructure, making it harder for teachers and students to choose whether to use it.",
           "There is a difference between AI that helps students understand a problem and AI that does the work for them. But will “guided learning” really preserve critical thinking?",
@@ -591,7 +591,7 @@ window.SITE.posts = [
       {
         topic: "Finance",
         title: "Investors question whether Big Tech’s AI spending is sustainable",
-        body: "After quarterly results from major technology companies, investors have become increasingly worried about the huge sums being invested in AI infrastructure. Microsoft, Google, Amazon and Meta are spending billions on data centres, chips and electricity to expand their AI capabilities, and investors now want more evidence that this will pay off.\nAlphabet (Google) lost $9.07 billion, and its shares fell by more than 12% in one trading session after the results.",
+        body: "After quarterly results from major technology companies, investors have become increasingly worried about the huge sums being invested in AI infrastructure. Microsoft, Google, Amazon and Meta are spending billions on data centres, chips and electricity to expand their AI capabilities, and investors now want more evidence that this will pay off.\nAlphabet (Google): −$9.07 billion. Alphabet’s shares fell by more than 12% in one trading session following the results.",
         points: [
           "A few years ago, the bigger a company’s investments, the more positively they were seen. That no longer seems to be the case.",
           "The future of AI may depend not only on technological breakthroughs, but on whether companies can build financially sustainable business models.",
