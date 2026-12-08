@@ -44,6 +44,11 @@
   function vh(id, title, lede) {
     return '<header class="vh"><div class="vh-ring" aria-hidden="true"></div><h1 class="vh-title" id="h-' + id + '" tabindex="-1">' + esc(title) + "</h1>" + (lede ? '<p class="vh-lede">' + esc(lede) + "</p>" : "") + "</header>";
   }
+  function igHandle() { return String(S.instagram || "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, ""); }
+  function igLink() {
+    var h = igHandle();
+    return h ? '<a class="ig" href="https://www.instagram.com/' + h + '/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="ig-dot"/></svg><span>Follow us on Instagram <b>@' + h + "</b></span></a>" : "";
+  }
   function dataReady() { return !!(S.apiUrl && window.AISData); }
 
   /* ---------- views ---------- */
@@ -141,7 +146,7 @@
         "</form>"
       : '<div class="empty"><strong>Sign-up opens soon</strong>' + SOON + "</div>";
     return '<div class="wrap">' + vh("join", "Join the society", null) +
-      '<div class="ring join"><div class="stack"><h2 class="serif">Become a member</h2><p class="muted">Tell us a little about yourself and we will keep you posted on sessions, guest speakers and the podcast.</p><p class="muted">Your answers also tell us how many of us there are and which courses and years we come from, so we can plan sessions that suit everyone.</p></div><div>' + form + "</div></div></div>";
+      '<div class="ring join"><div class="stack"><h2 class="serif">Become a member</h2><p class="muted">Tell us a little about yourself and we will keep you posted on sessions, guest speakers and the podcast.</p><p class="muted">Your answers also tell us how many of us there are and which courses and years we come from, so we can plan sessions that suit everyone.</p>' + igLink() + '</div><div>' + form + "</div></div></div>";
   };
 
   /* ---------- feedback form (per session) ---------- */
@@ -243,6 +248,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
 
   /* ---------- footer ---------- */
+  var igFoot = $("#ig-foot"); if (igFoot) igFoot.innerHTML = igLink();
   if (safeUrl(S.guildUrl)) $("#guild").innerHTML = 'Affiliated with the <a href="' + esc(safeUrl(S.guildUrl)) + '" target="_blank" rel="noopener">Guild of Students</a>';
 
   show(fromHash(), false);

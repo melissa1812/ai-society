@@ -480,3 +480,11 @@ input[type="range"] { width: 100%; accent-color: var(--magenta); min-height: 32p
 .past-h { font-size: 0.95rem; font-weight: 600; color: var(--fg-2); padding-bottom: 14px; margin-bottom: clamp(22px, 3vw, 32px); border-bottom: 1px solid var(--line); }
 
 .next-partners { color: var(--warm); font-weight: 600; margin-top: -4px; }
+
+/* Instagram link (Join page and footer) */
+.ig { display: inline-flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font-size: 0.95rem; }
+.ig svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--warm); stroke-width: 1.8; }
+.ig svg .ig-dot { fill: var(--warm); stroke: none; }
+.ig b { font-weight: 600; color: var(--link); }
+.ig:hover b { text-decoration: underline; text-underline-offset: 3px; }
+#ig-foot { margin-top: 18px; }

@@ -14,6 +14,9 @@ window.SITE = {
   /* Add the Guild of Students page once you are affiliated. */
   guildUrl: "",
 
+  /* Instagram handle, without the @. Shown on the Join page and in the footer. */
+  instagram: "uobaisociety",
+
   /* ---------------- About us ---------------- */
   about: {
     intro: "A student community for learning how AI works, asking what it means for society, and building things that are purposeful, ethical and meaningful.",
